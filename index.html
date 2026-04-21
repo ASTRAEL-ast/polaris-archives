@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Polaris // Astrael Register</title>
+
+<style>
+body{
+    margin:0;
+    background: radial-gradient(circle at top, #070a0f, #000000 70%);
+    color:#c7d0dd;
+    font-family: "Courier New", monospace;
+    letter-spacing: 0.5px;
+    cursor: none;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(255,255,255,0.02),
+        rgba(255,255,255,0.02) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+    opacity:0.15;
+}
+
+header{
+    padding:30px;
+    border-bottom:1px solid rgba(120,140,180,0.2);
+    background: rgba(10, 12, 18, 0.6);
+}
+
+h1{
+    font-weight: normal;
+    letter-spacing: 3px;
+    color:#9bb3d4;
+}
+
+.container{
+    padding:30px;
+    max-width:720px;
+    margin:auto;
+}
+
+input{
+    padding:12px;
+    width:70%;
+    border:1px solid rgba(120,140,180,0.3);
+    background:#05070a;
+    color:#d7e0ea;
+    outline:none;
+}
+
+button{
+    padding:12px;
+    background: linear-gradient(145deg, #2b3b55, #1a2433);
+    border:1px solid rgba(120,140,180,0.3);
+    color:#cfd8e6;
+    cursor:pointer;
+}
+
+#message{
+    margin-top:10px;
+    color:#8fb3ff;
+}
+
+.list{
+    margin-top:25px;
+    border-top:1px solid rgba(120,140,180,0.2);
+    padding-top:15px;
+}
+
+.name{
+    padding:4px 8px;
+    color:#9fb6d9;
+}
+
+.active{
+    background: rgba(122,162,255,0.15);
+    border-left:2px solid #7aa2ff;
+}
+
+.unique{
+    color:#ffd84d;
+    font-weight:bold;
+    animation: blink 1.2s infinite;
+    text-shadow:0 0 8px rgba(255,216,77,0.4);
+}
+
+@keyframes blink{
+    0%{opacity:1;}
+    50%{opacity:0.2;}
+    100%{opacity:1;}
+}
+
+.star{
+    text-align:center;
+    margin:30px 0;
+    color:#ffd84d;
+    font-size:18px;
+    animation: blink 1s infinite;
+}
+
+footer{
+    margin-top:200px;
+    text-align:center;
+    font-size:10px;
+    color:#3a4a5e;
+    opacity:0.4;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>POLARIS // ASTRAEL REGISTER</h1>
+<p>Реестр избранных</p>
+</header>
+
+<div class="container">
+
+<div id="message"></div>
+
+<div id="form">
+<p>Введите ваше имя:</p>
+<input id="nameInput" placeholder="Имя...">
+<button onclick="addName()">Войти</button>
+</div>
+
+<div class="list">
+<h3>Избранные Астраэлем:</h3>
+<div id="list"></div>
+
+<p style="margin-top:15px; color:#9fb6d9;">
+С уважением Астраэль
+</p>
+
+<div class="star">✦</div>
+</div>
+
+<footer>
+30.04.26<br>
+<span style="color:#ff4d4d;">
+Ты не должен был видеть это.
+</span>
+</footer>
+
+</div>
+
+<script>
+
+let names = [
+"Александр Морозов","Дарья Лунная","Никита Ветров","София Чернова","Илья Северин",
+"Мария Туманова","Арсений Крылов","Виктория Сумеречная","Павел Зорин","Екатерина Вольная",
+"Роман Громов","Алина Берегова","Дмитрий Ярцев","Ксения Ночная","Глеб Орлов",
+"Татьяна Белая","Михаил Розанов","Юлия Соколова","Антон Камнев","Полина Звёздная",
+"Евгений Холодов","Вера Полякова","Сергей Тихомиров","Лидия Снежная","Игорь Буревестник",
+"Ольга Рассветова","Константин Мглистый","Наталья Лесная","Артём Небесный","Валерия Тенёва",
+"Блезеле"
+];
+
+let list=document.getElementById("list");
+let items=[];
+let active=0;
+
+function render(){
+    list.innerHTML="";
+    items=[];
+
+    names.forEach(n=>{
+        let div=document.createElement("div");
+
+        if(n==="Блезеле"){
+            div.className="name unique";
+            div.innerText="• Блезеле - уникальный";
+        } else {
+            div.className="name";
+            div.innerText="• "+n;
+        }
+
+        list.appendChild(div);
+        items.push(div);
+    });
+
+    setActive(0);
+}
+
+function setActive(i){
+    items.forEach(e=>e.classList.remove("active"));
+    if(items[i]){
+        items[i].classList.add("active");
+        active=i;
+    }
+}
+
+document.addEventListener("keydown",(e)=>{
+    if(e.key==="ArrowDown" && active<items.length-1){
+        setActive(active+1);
+    }
+    if(e.key==="ArrowUp" && active>0){
+        setActive(active-1);
+    }
+});
+
+function addName(){
+    let input=document.getElementById("nameInput");
+    let name=input.value.trim();
+    if(name==="") return;
+
+    names.push(name);
+    render();
+
+    document.getElementById("message").innerText =
+    "Спасибо что вступили в Полярис!";
+
+    document.getElementById("form").style.display="none";
+}
+
+render();
+
+</script>
+
+</body>
+</html>
